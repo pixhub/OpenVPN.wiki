@@ -1,6 +1,6 @@
 #Introduction
 
-In this tutorial i will show you how to make your own VPN (Virtual Private Network) server. This VPN will not allow you to download illegally without sending your IP. It's totally the contrary, cause it will use your home IP address. The principle of this type of VPN which I'm introducing you, is to use your own home IP address, instead of using public like in a Pub's Wi-fi or other public network. Or, if you are travelling in foreign countries, it allows you get a IP address from your country, and can allows watching videos and webpages which are censored by authorities.
+In this tutorial i will show you how to make your own VPN (Virtual Private Network) server. This VPN will not allow you to download illegally without sending your IP. It's totally the contrary, cause it will use your home IP address. The principle of this type of VPN which I'm introducing you, is to use your own home IP address, instead of using public like in a Pub's Wi-fi or other public network. Or, if you are travelling in foreign countries, it allows you get a IP address from your country, and can allows watching videos and webpages which are censored by authorities. It also permit you access to your other devices in local, without opening any ports on it to internet. It is usefull.
 
 The principle of OpenVPN, is to make a tunnel between your computer, to your server, and go to internet by the server and your router. At the end of this tutorial, you will test yourself that your IP address will change to your home IP address, by testing with your phone as modem.
 
