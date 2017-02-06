@@ -6,6 +6,10 @@ The principle of OpenVPN, is to make a tunnel between your computer, to your ser
 
 To encapsulate our data, I am using a Diffie-Hellman encryption, and to authenticate server to client, and client to server, a Master CA that will sign both client and server private key. We will generate these keys and certificate on the server, and you must transfer the client key from the server to client with USB key by preference, to make sure your data were not sniffed by Man-in-the-Middle attack.
 
+If you want to understand more Diffie-Hellman take a look here : 
+
+- https://fr.khanacademy.org/computing/computer-science/cryptography/modern-crypt/v/diffie-hellman-key-exchange-part-2
+
 ##1rst step
 
 Make sure your repositories are updated and upgraded : 
