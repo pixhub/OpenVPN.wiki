@@ -1,10 +1,10 @@
 #Introduction
 
-In this tutorial i will show you how to make your own VPN (Virtual Private Network) server. This VPN will not allow you to download illegally without sending your IP. It's totally the contrary, cause it will use your home IP address. The principle of this type of VPN which I'm introducing you, is to use your own home IP address, instead of using public like in a Pub's Wi-fi or other public network. Or, if you are travelling in foreign countries, it allows you get a IP address from your country, and can allows watching videos and webpages which are censored by authorities. It also permit you access to your other devices in local, without opening any ports on it to internet. It is usefull.
+In this tutorial i will show you how to make your own VPN (Virtual Private Network) server. This VPN will not allow you to download illegally without sending your IP. It's totally the opposite, cause it will use your home IP address. The principle of this type of VPN which I'm introducing you, is to use your own home IP address, instead of using public like in a Wi-fi hotspot or any other public network. Or, if you are travelling in foreign countries, it allows you to get an IP address from your country, and allows watching videos and webpages which are censored by authorities. It also permits you to access to your other devices in local, without opening any ports on it to internet. It is usefull.
 
-The principle of OpenVPN, is to make a tunnel between your computer, to your server, and go to internet by the server and your router. At the end of this tutorial, you will test yourself that your IP address will change to your home IP address, by testing with your phone as modem.
+The principle of OpenVPN, is to make a tunnel between your computer, to your server, and go to internet through the server and your router. At the end of this tutorial, you will test and check your IP address will change to your home IP address, by testing with your phone as modem.
 
-To encapsulate our data, I am using a Diffie-Hellman encryption, and to authenticate server to client, and client to server, a Master CA that will sign both client and server private key. We will generate these keys and certificate on the server, and you must transfer the client key from the server to client with USB key by preference, to make sure your data were not sniffed by Man-in-the-Middle attack.
+To encapsulate our data, I am using a Diffie-Hellman encryption, and to authenticate server to client, and client to server, a Master CA that will sign both client and server private key. We will generate these keys and certificate on the server, and you must transfer the client key from the server to client with USB key by preference, to make sure your data was not sniffed by Man-in-the-Middle attack.
 
 If you want more information about Diffie-Hellman encryption take a look here : 
 
@@ -126,7 +126,7 @@ export KEY_NAME="EasyRSA"
 # You will also need to make sure your OpenVPN server config has the duplicate-cn option set
 # export KEY_CN="CommonName"
 ```
-Don't change any path, all is all-ready configured by creating previous directories. You can decrease KEY_SIZE value for Diffie-Hellman (DH) but I advise you not to. More security is preferable. You do not want that someone connects on your VPN and use your home IP address no?
+Don't change any path, all is already configured by creating previous directories. You can decrease KEY_SIZE value for Diffie-Hellman (DH) but I advise you not to. More security is preferable. You do not want that someone connects on your VPN and use your home IP address no?
 
 ###Generate Master CA, server and clients keys : 
 
@@ -144,9 +144,9 @@ Yes, the command is well : Point --> Space --> Point --> Slash --> `vars`
 ./clean-all
 ./build-ca
 ```
-Ok your Master CA is now built. OpenVPN works on PKI (Public Key Infrastructure). It means that server and all clients owns a certificate (or Public Key) and a Private Key. A Master CA and a Private Key are used to sign server and clients certificates. The Master CA permits a bi-directional authentication : each server and client mutually authenticate, verifying if the certificate that each purpose to the other were signed by Master CA. This medium is a good defense against Man-in-the-Middle attack.
+Ok your Master CA is now built. OpenVPN works on PKI (Public Key Infrastructure). It means that server and all clients owns a certificate (or Public Key) and a Private Key. A Master CA and a Private Key are used to sign server and clients certificates. The Master CA permits a bidirectional authentication : each server and client mutually authenticate, verifying if the certificate that each propose to the other were signed by Master CA. This medium is a good defense against Man-in-the-Middle attack.
 
-This script made certificate `ca.crt` and key `ca.key` lets take a look inside ou keys directory : 
+This script made certificate `ca.crt` and key `ca.key` lets take a look inside our keys directory : 
 ```
 ls -l /etc/openvpn/easy-rsa/keys
 ```
@@ -168,7 +168,7 @@ This script made `your_server_name.crt` and `your_server_name.key` in our keys d
 ```
 ls -l /etc/openvpn/easy-rsa/keys
 ```
-Now we will generate clients keys. As I told you previously, I only use one client in this conf. Repeat the next command line for each client you need. I also put a passphrase in my client key, I advise you doing the same for more security.
+Now we will generate clients keys. As I told you previously, I only use one client in this conf. Repeat the next command line for each client you need. I also put a passphrase in my client key, I advise you to do the same for more security.
 
 Generate client key with passphrase : 
 ```
@@ -198,7 +198,7 @@ It results a `dh2048.pem` file, let check :
 ```
 ls -l /etc/openvpn/easy-rsa/keys
 ```
-OK, all our VPN security is ready, now we can configurate ou server and client OpenVPN configuration.
+OK, all our VPN security is ready, now we can configure our server and OpenVPN client.
 
 ##OpenVPN Server's configuration
 
