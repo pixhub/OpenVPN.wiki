@@ -193,3 +193,13 @@ Diffie-Hellman parameters are generated using :
 ./build-dh
 ```
 This command line can take several minutes to generate a 2048 bits encryption file. It depends your computer's configuration.
+
+It results a `dh2048.pem` file, let check : 
+```
+ls -l /etc/openvpn/easy-rsa/keys
+```
+OK, all our VPN security is ready, now we can configurate ou server and client OpenVPN configuration.
+
+##OpenVPN Server's configuration
+
+----------TO BE CONTINUED----------
