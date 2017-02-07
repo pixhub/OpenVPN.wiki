@@ -134,3 +134,7 @@ Now, launch the `vars` script, if you got some difficulties by generating next s
 ```
 Yes, the command is well : Point --> Space --> Point --> Slash --> `vars`
 ```
+./clean-all
+./build-ca
+```
+Ok your Master CA is now built. OpenVPN works on PKI (Public Key Infrastructure). It means that server and all clients owns a certificate (or Public Key) and a Private Key. A Master CA and a Private Key are used to sign server and clients certificates. The Master CA permits a bi-directional authentication : each server and client mutually authenticate, verifying if the certificate that each purpose to the other were signed by Master CA. This medium is a good counter for Man-in-the-Middle attack.
