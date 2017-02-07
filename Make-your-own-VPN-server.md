@@ -153,7 +153,9 @@ Server keys :
 ```
 ./build-key-server your_server_name
 ```
--As we ever edited the `vars` file, normally all information between `[ ]` must be correct, so just press ENTER. When `common-name` is required just type `your_server_name` you previously typed on last command line.
--`sign the certificate?` : yes
--`1 out of 1 certificate requests certificated, commit` : yes
+- As we ever edited the `vars` file, normally all information between `[ ]` must be correct, so just press ENTER. When `common-name` is required just type `your_server_name` you previously typed on last command line.
+
+- `sign the certificate?` : yes
+
+- `1 out of 1 certificate requests certificated, commit` : yes
 
