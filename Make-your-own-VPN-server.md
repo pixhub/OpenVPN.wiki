@@ -130,6 +130,11 @@ Don't change any path, all is all-ready configured by creating previous director
 
 ###Generate Master CA, server and clients keys : 
 
+Change directory into `easy-rsa` : 
+```
+cd /etc/openvpn/easy-rsa
+```
+
 Now, launch the `vars` script, if you got some difficulties by generating next scripts, make sure you got `$USER` rights in `easy-rsa` and sub-directory : 
 ```
 . ./vars
@@ -159,3 +164,32 @@ Server keys :
 
 - `1 out of 1 certificate requests certificated, commit` : yes
 
+This script made `your_server_name.crt` and `your_server_name.key` in our keys directory : 
+```
+ls -l /etc/openvpn/easy-rsa/keys
+```
+Now we will generate clients keys. As I told you previously, I only use one client in this conf. Repeat the next command line for each client you need. I also put a passphrase in my client key, I advise you doing the same for more security.
+
+Generate client key with passphrase : 
+```
+./build-key-pass client1
+```
+With no passphrase : 
+```
+./build-key client1
+```
+You can change `client1` by other name. Just don't forget the names you inquired for each client key generated.
+
+- `common-name` : inquire the name you previously typed for key generating
+
+- `sign the certificate?` : yes
+
+- `1 out of 1 certificate requests certificated, commit` : yes
+
+###Generate Diffie-Hellman encryption protocol : 
+
+Diffie-Hellman parameters are generated using : 
+```
+./build-dh
+```
+This command line can take several minutes to generate a 2048 bits encryption file. It depends your computer's configuration.
