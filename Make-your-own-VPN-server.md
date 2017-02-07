@@ -128,7 +128,7 @@ export KEY_NAME="EasyRSA"
 ```
 Don't change any path, all is all-ready configured by creating previous directories. You can decrease KEY_SIZE value for Diffie-Hellman (DH) but I advise you not to. More security is preferable. You do not want that someone connects on your VPN and use your home IP address no?
 
-###Generate Master CA, server and clients keys
+###Generate Master CA, server and clients keys : 
 
 Now, launch the `vars` script, if you got some difficulties by generating next scripts, make sure you got `$USER` rights in `easy-rsa` and sub-directory : 
 ```
@@ -139,4 +139,21 @@ Yes, the command is well : Point --> Space --> Point --> Slash --> `vars`
 ./clean-all
 ./build-ca
 ```
-Ok your Master CA is now built. OpenVPN works on PKI (Public Key Infrastructure). It means that server and all clients owns a certificate (or Public Key) and a Private Key. A Master CA and a Private Key are used to sign server and clients certificates. The Master CA permits a bi-directional authentication : each server and client mutually authenticate, verifying if the certificate that each purpose to the other were signed by Master CA. This medium is a good counter for Man-in-the-Middle attack.
+Ok your Master CA is now built. OpenVPN works on PKI (Public Key Infrastructure). It means that server and all clients owns a certificate (or Public Key) and a Private Key. A Master CA and a Private Key are used to sign server and clients certificates. The Master CA permits a bi-directional authentication : each server and client mutually authenticate, verifying if the certificate that each purpose to the other were signed by Master CA. This medium is a good defense against Man-in-the-Middle attack.
+
+This script made certificate `ca.crt` and key `ca.key` lets take a look inside ou keys directory : 
+```
+ls -l /etc/openvpn/easy-rsa/keys
+```
+Ok, now we will create our server and clients keys. In my case, I only use one client. It is my personal VPN. If you need more client, just repeat the client key generating commands for each client you need. Just don't forget to name your client keys (client1, client2,client3 and so on...)
+
+On the following commands, you can choose any name for your server. But I advise you to use your server hostname for more clarity. Each time this name is required, you must give it.
+
+Server keys :  
+```
+./build-key-server your_server_name
+```
+-As we ever edited the `vars` file, normally all information between `[ ]` must be correct, so just press ENTER. When `common-name` is required just type `your_server_name` you previously typed on last command line.
+-`sign the certificate?` : yes
+-`1 out of 1 certificate requests certificated, commit` : yes
+
