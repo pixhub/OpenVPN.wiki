@@ -39,7 +39,7 @@ We must change the directory and sub-directory rights of `easy-rsa` to your actu
 ```
 sudo chown -R $USER /etc/openvpn/easy-rsa
 ```
-Edit `vars` file from `easy-rsa`. I use `vim` as text editor, so you can use also `nano` : 
+Edit `vars` file from `easy-rsa`. I use `vim` as text editor, so you can also use `nano` : 
 ```
 sudo vim /etc/openvpn/easy-rsa/vars
 ```
