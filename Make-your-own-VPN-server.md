@@ -35,7 +35,7 @@ sudo mkdir /etc/openvpn/easy-rsa
 sudo mkdir /etc/openvpn/easy-rsa/keys
 sudo cp /usr/share/easy-rsa/* /etc/openvpn/easy-rsa
 ```
-We must change the directory and sub-directory rights of `easy-rsa` for your actual user : 
+We must change the directory and sub-directory rights of `easy-rsa` to your actual user (a `sudoer` so...): 
 ```
 sudo chown -R $USER /etc/openvpn/easy-rsa
 ```
