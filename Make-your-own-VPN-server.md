@@ -12,6 +12,8 @@ If you want more information about Diffie-Hellman encryption take a look here :
 
 #1rst step
 
+To make this tutorial, I used a server with Debian LITE Jessie distribution, and a client with Ubuntu:16.04 LTS. Make this first step on both client and server.
+
 Make sure your repositories are updated and upgraded : 
 ```
 sudo apt-get update
@@ -23,7 +25,105 @@ sudo apt-get dist-upgrade
 ```
 #Installing and configuring OpenVPN
 
-We need to install some components to generate Master CA and keys for both server and client : 
+On the server, we need to install some components to generate Master CA and keys for both server and client : 
 ```
 sudo apt-get install openvpn easy-rsa openssl
 ```
+Create an `easy-rsa` directory in OpenVPN, and copy all `easy-rsa` original scripts in : 
+```
+sudo mkdir /etc/openvpn/easy-rsa
+sudo mkdir /etc/openvpn/easy-rsa/keys
+sudo cp /usr/share/easy-rsa/* /etc/openvpn/easy-rsa
+```
+We must change the directory and sub-directory rights of `easy-rsa` for your actual user : 
+```
+sudo chown -R $USER /etc/openvpn/easy-rsa
+```
+Edit `vars` file from `easy-rsa`. I use `vim` as text editor, so you can use also `nano` : 
+```
+sudo vim /etc/openvpn/easy-rsa/vars
+```
+Make changes you need tu generate the certificate and keys, in my case, I live in Paris, so I made changes like : 
+```
+# easy-rsa parameter settings
+
+# NOTE: If you installed from an RPM,
+# don't edit this file in place in
+# /usr/share/openvpn/easy-rsa --
+# instead, you should copy the whole
+# easy-rsa directory to another location
+# (such as /etc/openvpn) so that your
+# edits will not be wiped out by a future
+# OpenVPN package upgrade.
+
+# This variable should point to
+# the top level of the easy-rsa
+# tree.
+export EASY_RSA="`pwd`"
+
+#
+# This variable should point to
+# the requested executables
+#
+export OPENSSL="openssl"
+export PKCS11TOOL="pkcs11-tool"
+export GREP="grep"
+
+
+# This variable should point to
+# the openssl.cnf file included
+# with easy-rsa.
+export KEY_CONFIG=`$EASY_RSA/whichopensslcnf $EASY_RSA`
+
+# Edit this variable to point to
+# your soon-to-be-created key
+# directory.
+#
+# WARNING: clean-all will do
+# a rm -rf on this directory
+# so make sure you define
+# it correctly!
+export KEY_DIR="$EASY_RSA/keys"
+
+# Issue rm -rf warning
+echo NOTE: If you run ./clean-all, I will be doing a rm -rf on $KEY_DIR
+
+# PKCS11 fixes
+export PKCS11_MODULE_PATH="dummy"
+export PKCS11_PIN="dummy"
+
+# Increase this to 2048 if you
+# are paranoid.  This will slow
+# down TLS negotiation performance
+# as well as the one-time DH parms
+# generation process.
+export KEY_SIZE=2048
+
+# In how many days should the root CA key expire?
+export CA_EXPIRE=3650
+
+# In how many days should certificates expire?
+export KEY_EXPIRE=3650
+
+# These are the default values for fields
+# which will be placed in the certificate.
+# Don't leave any of these fields blank.
+export KEY_COUNTRY="FR"
+export KEY_PROVINCE="IDF"
+export KEY_CITY="PARIS"
+export KEY_ORG="NONE"
+export KEY_EMAIL="NONE@NONE.NONE"
+export KEY_OU="MyOrganizationalUnit"
+
+# X509 Subject Field
+export KEY_NAME="EasyRSA"
+
+# PKCS11 Smart Card
+# export PKCS11_MODULE_PATH="/usr/lib/changeme.so"
+# export PKCS11_PIN=1234
+
+# If you'd like to sign all keys with the same Common Name, uncomment the KEY_CN export below
+# You will also need to make sure your OpenVPN server config has the duplicate-cn option set
+# export KEY_CN="CommonName"
+```
+Don't change any path, all is all-ready configured by creating previous directories.
