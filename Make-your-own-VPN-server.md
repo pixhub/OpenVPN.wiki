@@ -43,7 +43,7 @@ Edit `vars` file from `easy-rsa`. I use `vim` as text editor, so you can also us
 ```
 sudo vim /etc/openvpn/easy-rsa/vars
 ```
-Make changes you need tu generate the certificate and keys, in my case, I live in Paris, so I made changes like : 
+Make changes you need to generate the certificate and keys, in my case, I live in Paris, so I made changes like : 
 ```
 # easy-rsa parameter settings
 
