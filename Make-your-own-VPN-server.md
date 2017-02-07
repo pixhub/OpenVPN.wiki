@@ -126,4 +126,11 @@ export KEY_NAME="EasyRSA"
 # You will also need to make sure your OpenVPN server config has the duplicate-cn option set
 # export KEY_CN="CommonName"
 ```
-Don't change any path, all is all-ready configured by creating previous directories.
+Don't change any path, all is all-ready configured by creating previous directories. You can decrease KEY_SIZE value for Diffie-Hellman (DH) but I advise you not to. More security is preferable. You do not want that someone connects on your VPN and use your home IP address no?
+
+Now, launch the `vars` script, if you got some difficulties by generating next scripts, make sure you got `$USER` rights in `easy-rsa` and sub-directory : 
+```
+. ./vars
+```
+Yes, the command is well : Point --> Space --> Point --> Slash --> `vars`
+```
