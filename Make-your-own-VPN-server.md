@@ -228,6 +228,6 @@ Now, edit `server.conf` file :
 ```
 sudo vim server.conf
 ```
-
+You can use my `server.conf` from this repository just changing 
 
 ----------TO BE CONTINUED----------
