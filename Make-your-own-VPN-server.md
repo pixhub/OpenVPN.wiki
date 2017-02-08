@@ -200,6 +200,9 @@ ls -l /etc/openvpn/easy-rsa/keys
 ```
 OK, all our VPN security is ready, now we can configure our server and OpenVPN client.
 
-##OpenVPN Server's configuration
+##OpenVPN Server configuration
+
+In this part, we will configure the server, giving the pathes to Master CA and both server and client keys. Also, we will configure max client number. In my case, I wish to be the only VPN user. I also created a SSH connection with RSA security to got a power on my server if for example, someone cracked my VPN, I can connect on my server and poweroff immediatly if necessary. We need to configure the VPN IP address, and DNS (VPN rules like a DHCP for clients) and allow clients to connect on internet, getting home IP address. We must configure IP forwarding and POSTROUTING at end of this tutorial.
+
 
 ----------TO BE CONTINUED----------
