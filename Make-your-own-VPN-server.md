@@ -204,5 +204,30 @@ OK, all our VPN security is ready, now we can configure our server and OpenVPN c
 
 In this part, we will configure the server, giving the pathes to Master CA and both server and client keys. Also, we will configure max client number. In my case, I wish to be the only VPN user. I also created a SSH connection with RSA security to got a power on my server if for example, someone cracked my VPN, I can connect on my server and poweroff immediatly if necessary. We need to configure the VPN IP address, and DNS (VPN rules like a DHCP for clients) and allow clients to connect on internet, getting home IP address. We must configure IP forwarding and POSTROUTING at end of this tutorial.
 
+Now, we need to copy config files into our OpenVPN directory. For the server conf : 
+```
+sudo cp /usr/share/doc/openvpn/examples/sample-config-files/server.conf.gz /etc/openvpn/
+```
+Client conf : 
+```
+cp /usr/share/doc/openvpn/examples/sample-config-files/client.conf /etc/openvpn/
+```
+Change directory into : 
+```
+cd /etc/openvpn
+```
+Extract the `server.conf` file : 
+```
+sudo gunzip server.conf.gz
+```
+If it does not work, make sure you got `gunzip` package : 
+```
+sudo apt-get install gunzip
+```
+Now, edit `server.conf` file : 
+```
+sudo vim server.conf
+```
+
 
 ----------TO BE CONTINUED----------
