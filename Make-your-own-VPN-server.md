@@ -228,6 +228,6 @@ Now, edit `server.conf` file :
 ```
 sudo vim server.conf
 ```
-You can use my `server.conf` from this repository just right <a href=https://github.com/pixhub/OpenVPN/blob/master/server.conf>here</href> just changing 
+You can use my `server.conf` from this repository just right <a href=https://github.com/pixhub/OpenVPN/blob/master/server.conf>here</a href> just changing 
 
 ----------TO BE CONTINUED----------
