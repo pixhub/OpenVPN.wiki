@@ -552,8 +552,38 @@ In fact, you just need to read the conf file, everything is clearly explained. B
 
 - `cipher AES-128-CBC   # AES` : a simple 128 bits cryptographic cipher.
 
-- `max client` : the max number of client you want to use your VPN, in my case, juste me, so one.
+- `max client` : the max number of client you want to use your VPN, in my case, just me, so one.
 
+- `status openvpn-status.log` : status log file can be reached in /etc/openvpn (others log files too).
+
+- `verb 5` : level 5 verbosity can allow you to fix bugs, or connection problem easily, it will give you a lot of information about VPN status.
+
+OK, our server configuration is now finished. If you want to enable OpenVPN at start : 
+```
+sudo systemctl enable openvpn
+```
+To disable : 
+```
+sudo systemctl disable openvpn
+```
+Now restart openVPN service : 
+```
+sudo service openvpn restart
+```
+Let see if our VPN works : 
+```
+ifconfig
+```
+```
+tun0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  
+          inet addr:10.8.0.1  P-t-P:10.8.0.2  Mask:255.255.255.255
+          UP POINTOPOINT RUNNING NOARP MULTICAST  MTU:1500  Metric:1
+          RX packets:86954 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:82883 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:100 
+          RX bytes:20088544 (19.1 MiB)  TX bytes:8915053 (8.5 MiB)
+```
+Wonderfull, it works!
 
 
 ----------TO BE CONTINUED----------
