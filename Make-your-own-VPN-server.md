@@ -552,7 +552,7 @@ In fact, you just need to read the conf file, everything is clearly explained. B
 
 - `cipher AES-128-CBC   # AES` : a simple 128 bits cryptographic cipher.
 
-- `max client` : the ax number of client you want to use your VPN, in my case, juste me, so one.
+- `max client` : the max number of client you want to use your VPN, in my case, juste me, so one.
 
 
 
