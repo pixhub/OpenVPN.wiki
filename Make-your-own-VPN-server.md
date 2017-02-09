@@ -532,6 +532,8 @@ verb 5
 # category will be output to the log.
 ;mute 20
 ```
+You can modify certificate and keys files paths as you wish. Don't forget to move these files from their actual directory so.
+
 ###Explanation
 
 In fact, you just need to read the conf file, everything is clearly explained. But I will explain some parts, and choices I made in this configuration : 
@@ -584,6 +586,8 @@ tun0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
           RX bytes:20088544 (19.1 MiB)  TX bytes:8915053 (8.5 MiB)
 ```
 Wonderfull, it works!
+
+##OpenVPN Client configuration
 
 
 ----------TO BE CONTINUED----------
