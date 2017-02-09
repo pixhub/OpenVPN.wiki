@@ -540,7 +540,7 @@ In fact, you just need to read the conf file, everything is clearly explained. B
 
 - `dev tun` : tun, is a routed VPN configuration. we use it to can connect into our VPN from outside our local network. In the case of a Local Network VPN architecture, you can use `tap` for a bridged VPN.
 
-- `ca` `cert `key` : are the paths to reach Master CA, Certificate and Key files in the server.
+- `ca`/`cert`/`key` : are the paths to reach Master CA, Certificate and Key files in the server.
 
 - `dh` : the path to reach the Diffie-Hellman parameters file.
 
