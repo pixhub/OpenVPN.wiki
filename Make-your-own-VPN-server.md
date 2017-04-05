@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 In this tutorial I will show you how to make your own VPN (Virtual Private Network) server. This VPN will not allow you to download illegally without sending your IP. It's totally the opposite, cause it will use your home IP address. The principle of this type of VPN which I'm introducing you, is to use your own home IP address, instead of using public like in a Wi-fi hotspot or any other public network. Or, if you are travelling in foreign countries, it allows you to get an IP address from your country, and allows watching videos and webpages which are censored by authorities. It also permits you to access to your other devices in local, without opening any ports on it to internet. It is usefull.
 
@@ -10,7 +10,7 @@ If you want more information about Diffie-Hellman encryption take a look here :
 
 - https://fr.khanacademy.org/computing/computer-science/cryptography/modern-crypt/v/diffie-hellman-key-exchange-part-2
 
-#1rst step
+# 1rst step
 
 To make this tutorial, I used a server with Debian LITE Jessie distribution, and a client with Ubuntu:16.04 LTS. Make this first step on both client and server.
 
@@ -23,7 +23,7 @@ and also your distribution :
 ```
 sudo apt-get dist-upgrade
 ```
-#Installing and configuring OpenVPN
+# Installing and configuring OpenVPN
 
 On the server, we need to install some components to generate Master CA and keys for both server and client : 
 ```
@@ -128,7 +128,7 @@ export KEY_NAME="EasyRSA"
 ```
 Don't change any path, all is already configured by creating previous directories. You can decrease KEY_SIZE value for Diffie-Hellman (DH) but I advise you not to. More security is preferable. You do not want that someone connects on your VPN and use your home IP address no?
 
-###Generate Master CA, server and clients keys : 
+### Generate Master CA, server and clients keys : 
 
 Change directory into `easy-rsa` : 
 ```
@@ -186,7 +186,7 @@ You can change `client1` by other name. Just don't forget the names you inquired
 
 - `1 out of 1 certificate requests certificated, commit` : yes
 
-###Generate Diffie-Hellman encryption protocol : 
+### Generate Diffie-Hellman encryption protocol : 
 
 Diffie-Hellman parameters are generated using : 
 ```
@@ -200,7 +200,7 @@ ls -l /etc/openvpn/easy-rsa/keys
 ```
 OK, all our VPN security is ready, now we can configure our server and OpenVPN client.
 
-##OpenVPN Server configuration
+## OpenVPN Server configuration
 
 In this part, we will configure the server, giving the pathes to Master CA and both server and client keys. Also, we will configure max client number. In my case, I wish to be the only VPN user. I also created a SSH connection with RSA security to got a power on my server if for example, someone cracked my VPN, I can connect on my server and poweroff immediatly if necessary. We need to configure the VPN IP address, and DNS (VPN rules like a DHCP for clients) and allow clients to connect on internet, getting home IP address. We must configure IP forwarding and POSTROUTING at end of this tutorial.
 
@@ -534,7 +534,7 @@ verb 5
 ```
 You can modify certificate and keys files paths as you wish. Don't forget to move these files from their actual directory so.
 
-###Explanation
+### Explanation
 
 In fact, you just need to read the conf file, everything is clearly explained. But I will explain some parts, and choices I made in this configuration : 
 
@@ -587,7 +587,7 @@ tun0      Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
 ```
 Wonderfull, it works!
 
-##OpenVPN Client configuration
+## OpenVPN Client configuration
 
 
 ----------TO BE CONTINUED----------
